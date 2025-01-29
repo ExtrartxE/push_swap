@@ -1,37 +1,49 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   operations_ab.c                                    :+:      :+:    :+:   */
+/*   rev_rotate.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/01/28 21:47:05 by paboute           #+#    #+#             */
-/*   Updated: 2025/01/29 11:06:53 by paboute          ###   ########.fr       */
+/*   Created: 2025/01/29 13:49:33 by paboute           #+#    #+#             */
+/*   Updated: 2025/01/29 13:49:34 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/push_swap.h"
 
-void	ss(t_stack_node **a, t_stack_node **b, bool print)
+static void	rev_rotate(t_stack_node **stack)
 {
-	sa(a, false);
-	sb(b, false);
-	if (!print)
-		write(1, "ss\n", 3);
+	t_stack_node	*last;
+
+	if (!*stack || !(*stack)->next)
+		return ;
+	last = find_last(*stack);
+	last->prev->next = NULL;
+	last->next = *stack;
+	last->prev = NULL;
+	*stack = last;
+	last->next->prev = last;
 }
 
-void	rr(t_stack_node **a, t_stack_node **b, bool print)
+void	rra(t_stack_node **a, bool print)
 {
-	ra(a, false);
-	rb(b, false);
+	rev_rotate(a);
 	if (!print)
-		write(1, "rr\n", 3);
+		write(1, "rra\n", 4);
+}
+
+void	rrb(t_stack_node **b, bool print)
+{
+	rev_rotate(b);
+	if (!print)
+		write(1, "rrb\n", 4);
 }
 
 void	rrr(t_stack_node **a, t_stack_node **b, bool print)
 {
-	rra(a, false);
-	rrb(b, false);
+	rev_rotate(a);
+	rev_rotate(b);
 	if (!print)
 		write(1, "rrr\n", 4);
 }

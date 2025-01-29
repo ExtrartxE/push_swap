@@ -12,9 +12,10 @@ CFLAGS				= -Wall -Werror -Wextra -I
 RM					= rm -f
 
 # Source Files
-OPERATIONS_DIR		=	$(SRC_DIR)operations/operations_a.c \
-						$(SRC_DIR)operations/operations_b.c \
-						$(SRC_DIR)operations/operations_ab.c \
+OPERATIONS_DIR		=	$(SRC_DIR)operations/push.c \
+						$(SRC_DIR)operations/rev_rotate.c \
+						$(SRC_DIR)operations/rotate.c \
+						$(SRC_DIR)operations/swap.c
 
 PUSH_SWAP_DIR		=	$(SRC_DIR)push_swap/errors.c \
 						$(SRC_DIR)push_swap/a_to_b.c \
