@@ -1,43 +1,44 @@
-NAME = push_swap
+NAME		= push_swap
+CC			= cc
+CFLAGS		= -Wall -Wextra -Werror
+RM			= rm -f
 
-SRC_DIR = srcs/
-OBJ_DIR = objs/
-INC = inc/
+SRCDIR		= srcs
+INCDIR		= includes
+SRC_SUBDIRS	= $(SRCDIR)/operations $(SRCDIR)/push_swap $(SRCDIR)/utils
 
-CC = gcc
-CFLAGS = -Wall -Wextra -Werror -I$(INC)
-RM = rm -f
+SRCS		=	$(SRCDIR)/push_swap/cost.c \
+				$(SRCDIR)/push_swap/indexing.c \
+				$(SRCDIR)/push_swap/lists.c \
+				$(SRCDIR)/push_swap/parsing_args.c \
+				$(SRCDIR)/push_swap/push_swap.c \
+				$(SRCDIR)/push_swap/sort_two_and_three.c \
+				$(SRCDIR)/push_swap/start_sorting.c \
+				$(SRCDIR)/push_swap/targets.c \
+				$(SRCDIR)/utils/utils.c \
+				$(SRCDIR)/utils/utils_2.c \
+				$(SRCDIR)/operations/operations.c \
+				$(SRCDIR)/operations/operations_2.c \
+				$(SRCDIR)/operations/stack.c \
+				$(SRCDIR)/utils/lists_utils.c \
+				$(SRCDIR)/utils/split.c \
+				$(SRCDIR)/utils/utils_split.c
 
-SRCS = $(SRC_DIR)operations/push.c \
-       $(SRC_DIR)operations/rev_rotate.c \
-       $(SRC_DIR)operations/rotate.c \
-       $(SRC_DIR)operations/swap.c \
-       $(SRC_DIR)push_swap/errors.c \
-       $(SRC_DIR)push_swap/a_to_b.c \
-       $(SRC_DIR)push_swap/b_to_a.c \
-       $(SRC_DIR)push_swap/push_swap.c \
-       $(SRC_DIR)push_swap/sort_stacks.c \
-       $(SRC_DIR)push_swap/sort_three.c \
-       $(SRC_DIR)push_swap/split.c \
-       $(SRC_DIR)push_swap/stack_init.c \
-       $(SRC_DIR)push_swap/stack_utils.c
-
-OBJ = $(SRCS:$(SRC_DIR)%.c=$(OBJ_DIR)%.o)
+OBJS		= $(SRCS:.c=.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJ)
-	$(CC) $(CFLAGS) -o $(NAME) $(OBJ)
+$(NAME): $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
-$(OBJ_DIR)%.o: $(SRC_DIR)%.c
-	mkdir -p $(@D)
-	$(CC) $(CFLAGS) -c $< -o $@
+%.o: %.c
+	$(CC) $(CFLAGS) -I $(INCDIR) -c $< -o $@
 
 clean:
-	rm -rf $(OBJ_DIR)
+	$(RM) $(OBJS)
 
 fclean: clean
-	rm -f $(NAME)
+	$(RM) $(NAME)
 
 re: fclean all
 
