@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 15:12:01 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/19 13:55:18 by paboute          ###   ########.fr       */
+/*   Updated: 2025/02/26 10:56:17 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ char	*convert_args(char **args)
 			free(tmp);
 			ft_error();
 		}
+		free(tmp);
 		tmp = result;
 		result = ft_strjoin(result, " ");
 		if (!result)
@@ -58,6 +59,7 @@ char	*convert_args(char **args)
 			free(tmp);
 			ft_error();
 		}
+		free(tmp);
 	}
 	return (result);
 }
