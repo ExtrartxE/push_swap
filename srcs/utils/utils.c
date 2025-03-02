@@ -6,7 +6,7 @@
 /*   By: paboute <paboute@student.s19.be>           +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/19 15:12:01 by paboute           #+#    #+#             */
-/*   Updated: 2025/02/26 10:56:17 by paboute          ###   ########.fr       */
+/*   Updated: 2025/03/02 20:01:49 by paboute          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,9 +33,31 @@ char	*check_valid_number(char *result, char *number)
 	return (number);
 }
 
+char	*join_and_check(char *result, char *arg)
+{
+	char	*tmp;
+
+	tmp = result;
+	result = ft_strjoin(result, check_valid_number(result, arg));
+	if (!result)
+	{
+		free(tmp);
+		ft_error();
+	}
+	free(tmp);
+	tmp = result;
+	result = ft_strjoin(result, " ");
+	if (!result)
+	{
+		free(tmp);
+		ft_error();
+	}
+	free(tmp);
+	return (result);
+}
+
 char	*convert_args(char **args)
 {
-	char		*tmp;
 	char		*result;
 	static int	i = 0;
 
@@ -43,24 +65,7 @@ char	*convert_args(char **args)
 	if (!result)
 		ft_error();
 	while (args[++i])
-	{
-		tmp = result;
-		result = ft_strjoin(result, check_valid_number(result, args[i]));
-		if (!result)
-		{
-			free(tmp);
-			ft_error();
-		}
-		free(tmp);
-		tmp = result;
-		result = ft_strjoin(result, " ");
-		if (!result)
-		{
-			free(tmp);
-			ft_error();
-		}
-		free(tmp);
-	}
+		result = join_and_check(result, args[i]);
 	return (result);
 }
 
